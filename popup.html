@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Little Pause · Settings</title><link rel="stylesheet" href="styles.css"><script type="module" src="popup.js"></script></head>
+<body class="popup"><main>
+<header><span class="brandmark" aria-hidden="true">Ⅱ</span><span class="eyebrow">A LITTLE PAUSE</span><label class="toggle"><input id="enabled" type="checkbox" aria-label="Enable site pauses"><span>Enabled</span></label></header>
+<h1>A moment for yourself.</h1><p class="muted intro">A little space between the impulse<br>and the next tab.</p>
+<section id="access" class="warning" hidden><p><strong>Chrome is blocking this extension on websites.</strong> No site will pause until you allow it. Under <em>Site access</em>, choose <em>On all sites</em>.</p><button id="grant" class="primary" type="button">Fix site access</button></section>
+<section class="current"><span class="eyebrow">THIS TAB</span><strong id="current-site">Finding your site…</strong><button id="add-current" class="primary" disabled>+ Add this site</button></section>
+<form id="duration-form" class="duration"><div><label for="seconds">Your pause</label><p class="muted">Then choose whether to continue.</p></div><div class="seconds-control"><input id="seconds" type="number" min="1" max="300" required value="5" aria-label="Pause duration in seconds"><span>sec</span><button type="submit" class="small">Save</button></div></form>
+<section><div class="section-heading"><h2>Sites to pause</h2><span id="site-count" class="muted">0 sites</span></div><p class="muted">Includes every page and subdomain.</p><ul id="sites"></ul><form id="site-form"><label class="sr-only" for="domain">Website domain</label><div class="add-row"><input id="domain" placeholder="Add a domain, e.g. x.com" required autocomplete="off" spellcheck="false"><button class="small" type="submit">Add</button></div></form></section>
+<section class="reset"><div><h2>Pause again now</h2><p class="muted">Ends the 10-minute pass for sites you continued to.</p></div><button id="reset-approvals" class="small" type="button">Reset</button></section>
+<p id="status" role="status" aria-live="polite"></p><footer>Continue once to browse that site in any tab for 10 minutes.<br>Your settings stay on this device.</footer>
+</main></body></html>
