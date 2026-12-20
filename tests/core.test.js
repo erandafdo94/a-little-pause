@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeDomain, matchedDomain, validateSettings, redirectRules, targetFromPauseURL } from '../core.js';
+import { normalizeDomain, matchedDomain, validateSettings, redirectRules, targetFromPauseURL, accrue, formatMinutes } from '../core.js';
 test('normalizes URLs and www while preserving a deliberately chosen subdomain', () => {
   assert.equal(normalizeDomain(' HTTPS://WWW.X.COM/home?a=1 '), 'x.com');
   assert.equal(normalizeDomain('news.example.com/articles'), 'news.example.com');
@@ -14,7 +14,9 @@ test('covers all paths and subdomains with strict hostname boundaries', () => {
   assert.equal(matchedDomain('https://a.x.com', ['a.x.com', 'x.com']), 'x.com');
 });
 test('validates duration and deduplicates normalized domains', () => {
-  assert.deepEqual(validateSettings({seconds: 5, enabled: true, domains: ['x.com', 'www.x.com']}), {seconds: 5, enabled: true, domains: ['x.com']});
+  assert.deepEqual(validateSettings({seconds: 5, enabled: true, domains: ['x.com', 'www.x.com']}), {seconds: 5, visitMinutes: 5, dailyLimit: 0, enabled: true, domains: ['x.com']});
+  assert.equal(validateSettings({seconds: 5, visitMinutes: 15, domains: []}).visitMinutes, 15);
+  for (const visitMinutes of [0, 241, 1.5, 'oops']) assert.throws(() => validateSettings({seconds: 5, visitMinutes, domains: []}));
   for (const seconds of [0, -1, 301, 2.5, 'oops']) assert.throws(() => validateSettings({seconds, domains: []}));
 });
 test('redirect rule intercepts only top-level GET navigation on selected domains', () => {
@@ -29,4 +31,15 @@ test('redirect rule intercepts only top-level GET navigation on selected domains
   assert.deepEqual(redirectRules({...config, enabled: false}, 'ext/'), []);
   assert.deepEqual(redirectRules({...config, domains: []}, 'ext/'), []);
   assert.throws(() => targetFromPauseURL('chrome-extension://test/pause.html?target=javascript:alert(1)'));
+});
+
+test('usage accrues per local day and a stretch over midnight counts toward the new day', () => {
+  const nine = new Date(2026, 11, 21, 9).getTime();
+  let u = accrue(undefined, nine, true);
+  u = accrue(u, nine + 60000, false);
+  assert.equal(u.ms, 60000); assert.equal(u.since, null);
+  const late = accrue(accrue(undefined, new Date(2026, 11, 21, 23, 50).getTime(), true), new Date(2026, 11, 22, 0, 5).getTime(), true);
+  assert.equal(late.day, '2026-12-22'); assert.equal(late.ms, 5 * 60000);
+  for (const dailyLimit of [-1, 1441, 1.5]) assert.throws(() => validateSettings({seconds: 5, dailyLimit, domains: []}));
+  assert.equal(formatMinutes(120), '2 h'); assert.equal(formatMinutes(95), '1 h 35 min'); assert.equal(formatMinutes(5), '5 min');
 });

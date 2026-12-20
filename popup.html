@@ -1,12 +1,82 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Little Pause · Settings</title><link rel="stylesheet" href="styles.css"><script type="module" src="popup.js"></script></head>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Little Pause</title><link rel="stylesheet" href="styles.css"><script type="module" src="popup.js"></script></head>
 <body class="popup"><main>
-<header><span class="brandmark" aria-hidden="true">Ⅱ</span><span class="eyebrow">A LITTLE PAUSE</span><label class="toggle"><input id="enabled" type="checkbox" aria-label="Enable site pauses"><span>Enabled</span></label></header>
-<h1>A moment for yourself.</h1><p class="muted intro">A little space between the impulse<br>and the next tab.</p>
-<section id="access" class="warning" hidden><p><strong>Chrome is blocking this extension on websites.</strong> No site will pause until you allow it. Under <em>Site access</em>, choose <em>On all sites</em>.</p><button id="grant" class="primary" type="button">Fix site access</button></section>
-<section class="current"><span class="eyebrow">THIS TAB</span><strong id="current-site">Finding your site…</strong><button id="add-current" class="primary" disabled>+ Add this site</button></section>
-<form id="duration-form" class="duration"><div><label for="seconds">Your pause</label><p class="muted">Then choose whether to continue.</p></div><div class="seconds-control"><input id="seconds" type="number" min="1" max="300" required value="5" aria-label="Pause duration in seconds"><span>sec</span><button type="submit" class="small">Save</button></div></form>
-<section><div class="section-heading"><h2>Sites to pause</h2><span id="site-count" class="muted">0 sites</span></div><p class="muted">Includes every page and subdomain.</p><ul id="sites"></ul><form id="site-form"><label class="sr-only" for="domain">Website domain</label><div class="add-row"><input id="domain" placeholder="Add a domain, e.g. x.com" required autocomplete="off" spellcheck="false"><button class="small" type="submit">Add</button></div></form></section>
-<section class="reset"><div><h2>Pause again now</h2><p class="muted">Ends the 10-minute pass for sites you continued to.</p></div><button id="reset-approvals" class="small" type="button">Reset</button></section>
-<p id="status" role="status" aria-live="polite"></p><footer>Continue once to browse that site in any tab for 10 minutes.<br>Your settings stay on this device.</footer>
+<header>
+  <span class="brand"><span class="brandmark" aria-hidden="true">Ⅱ</span>A Little Pause</span>
+  <label class="switch"><span id="enabled-label">On</span><input id="enabled" type="checkbox" role="switch" aria-label="Turn A Little Pause on or off"></label>
+</header>
+
+<div class="tabs" role="tablist" aria-label="Sections">
+  <button id="tab-today" role="tab" aria-selected="true" aria-controls="panel-today" type="button">Today</button>
+  <button id="tab-stats" role="tab" aria-selected="false" aria-controls="panel-stats" type="button" tabindex="-1">Stats</button>
+  <button id="tab-settings" role="tab" aria-selected="false" aria-controls="panel-settings" type="button" tabindex="-1">Settings</button>
+</div>
+
+<section id="panel-today" class="panel" role="tabpanel" aria-labelledby="tab-today">
+  <div class="card site-card">
+    <div class="card-head" style="margin-bottom:0"><span class="eyebrow">This tab</span><span id="site-chip" class="chip" hidden></span></div>
+    <strong id="current-site" class="site-name">Finding your site…</strong>
+    <div id="visit" class="visit" hidden>
+      <div class="visit-row"><span id="visit-clock" class="visit-clock" role="timer" aria-label="Time left in this visit">0:00</span><span id="visit-of" class="muted"></span></div>
+      <div class="meter"><div id="visit-meter"></div></div>
+    </div>
+    <button id="add-current" class="primary" type="button" disabled>Add this site</button>
+    <button id="end-visits" type="button" hidden>I’m done, close it</button>
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>Daily budget</h2><span id="budget-chip" class="chip"></span></div>
+    <div class="budget-figures"><strong id="stat-used">–</strong><span id="stat-left" class="muted"></span></div>
+    <div id="budget-meter-wrap" class="meter"><div id="budget-meter"></div></div>
+  </div>
+  <div class="tiles-2">
+    <div class="mini"><span>Visits</span><strong id="stat-visits">–</strong></div>
+    <div class="mini"><span>Pauses</span><strong id="stat-pauses">–</strong></div>
+    <div class="mini"><span>Turned back</span><strong id="stat-back">–</strong></div>
+    <div class="mini"><span>Closed by the timer</span><strong id="stat-timeout">–</strong></div>
+  </div>
+</section>
+
+<section id="panel-stats" class="panel" role="tabpanel" aria-labelledby="tab-stats" hidden>
+  <div class="card">
+    <div class="card-head"><h2>Last 7 days</h2><span id="week-total" class="muted"></span></div>
+    <div id="week-chart" class="chart compact"></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>By site</h2><span class="muted">7 days</span></div>
+    <ul id="site-rows" class="site-rows"></ul>
+  </div>
+  <p id="all-time" class="all-time"></p>
+  <div class="link-row"><button id="open-stats" class="ghost" type="button">Open all your numbers
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div>
+</section>
+
+<section id="panel-settings" class="panel" role="tabpanel" aria-labelledby="tab-settings" hidden>
+  <div id="access" class="card warning" hidden><p><strong>Chrome is blocking this extension on websites.</strong> No site will pause until you allow it. Under <em>Site access</em>, choose <em>On all sites</em>.</p><button id="grant" class="primary" type="button">Fix site access</button></div>
+  <div class="card">
+    <div class="card-head"><h2>Your limits</h2><span id="save-state" class="muted" aria-live="polite"></span></div>
+    <div class="setting"><div><label for="seconds">Pause</label><p>Before a listed site opens</p></div>
+      <div class="control"><div class="stepper"><button type="button" data-step="-1" data-for="seconds" aria-label="Shorter pause">−</button><input id="seconds" type="number" min="1" max="300" inputmode="numeric"><button type="button" data-step="1" data-for="seconds" aria-label="Longer pause">+</button></div><span class="unit">sec</span></div></div>
+    <div class="setting"><div><label for="visit-minutes">Each visit</label><p>Then the site’s tabs close</p></div>
+      <div class="control"><div class="stepper"><button type="button" data-step="-1" data-for="visit-minutes" aria-label="Shorter visits">−</button><input id="visit-minutes" type="number" min="1" max="240" inputmode="numeric"><button type="button" data-step="1" data-for="visit-minutes" aria-label="Longer visits">+</button></div><span class="unit">min</span></div></div>
+    <div class="setting"><div><label for="daily-limit">Daily budget</label><p>Then blocked until midnight. 0 is off</p></div>
+      <div class="control"><div class="stepper"><button type="button" data-step="-5" data-for="daily-limit" aria-label="Smaller budget">−</button><input id="daily-limit" type="number" min="0" max="1440" step="5" inputmode="numeric"><button type="button" data-step="5" data-for="daily-limit" aria-label="Bigger budget">+</button></div><span class="unit">min</span></div></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>Sites to pause</h2><span id="site-count" class="muted">0 sites</span></div>
+    <ul id="sites" class="site-list"></ul>
+    <form id="site-form"><label class="sr-only" for="domain">Website domain</label><div class="add-row"><input id="domain" placeholder="Add a domain, e.g. x.com" required autocomplete="off" spellcheck="false"><button type="submit">Add</button></div></form>
+    <p class="muted" style="margin-top:8px;font-size:12px">Includes every page and subdomain.</p>
+  </div>
+  <div class="card">
+    <div class="card-head" style="margin-bottom:10px"><h2>Appearance</h2></div>
+    <div id="theme" class="segmented" role="group" aria-label="Theme">
+      <button type="button" data-theme-choice="dark" aria-pressed="true">Dark</button>
+      <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-choice="system" aria-pressed="false">System</button>
+    </div>
+  </div>
+</section>
+
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<footer>Your settings and numbers stay on this device.</footer>
 </main></body></html>

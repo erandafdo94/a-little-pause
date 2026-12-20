@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "A Little Pause",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A small breathing space before the sites that pull you in.",
   "minimum_chrome_version": "120",
   "permissions": [
@@ -10,7 +10,8 @@
     "activeTab",
     "declarativeNetRequestWithHostAccess",
     "webNavigation",
-    "scripting"
+    "scripting",
+    "idle"
   ],
   "host_permissions": [
     "http://*/*",

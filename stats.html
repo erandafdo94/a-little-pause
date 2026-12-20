@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your numbers · A Little Pause</title><link rel="stylesheet" href="styles.css"><script type="module" src="stats.js"></script></head>
+<body class="stats-page"><main>
+<header class="stats-brand brand"><span class="brandmark" aria-hidden="true">Ⅱ</span>A Little Pause</header>
+<span class="eyebrow">Your numbers</span>
+<h1>Where your attention went.</h1>
+<p id="running" class="muted running" role="timer"></p>
+
+<section aria-labelledby="today-heading">
+  <h2 id="today-heading">Today</h2>
+  <div class="tiles">
+    <div class="tile hero"><span class="tile-label">On your sites</span><strong id="t-used">–</strong>
+      <div id="meter" hidden><div class="meter"><div id="meter-fill"></div></div><span id="meter-label" class="muted"></span></div></div>
+    <div class="tile"><span class="tile-label">Budget left</span><strong id="t-left">–</strong></div>
+    <div class="tile"><span class="tile-label">Visits</span><strong id="t-visits">–</strong></div>
+    <div class="tile"><span class="tile-label">Pauses</span><strong id="t-pauses">–</strong></div>
+    <div class="tile"><span class="tile-label">Turned back</span><strong id="t-back">–</strong><span id="t-back-rate" class="muted"></span></div>
+    <div class="tile"><span class="tile-label">Closed by the timer</span><strong id="t-timeout">–</strong></div>
+    <div class="tile"><span class="tile-label">Ended early</span><strong id="t-early">–</strong></div>
+  </div>
+</section>
+
+<section aria-labelledby="days-heading">
+  <div class="section-heading"><h2 id="days-heading">Last 14 days</h2><span id="days-summary" class="muted"></span></div>
+  <div id="chart" class="chart"></div>
+  <details><summary>Show as a table</summary><table id="days-table"><thead><tr><th>Day</th><th>Time</th><th>Visits</th><th>Pauses</th><th>Turned back</th></tr></thead><tbody></tbody></table></details>
+</section>
+
+<section aria-labelledby="sites-heading">
+  <div class="section-heading"><h2 id="sites-heading">By site</h2><span class="muted">Last 7 days</span></div>
+  <table id="sites-table" class="sites"><thead><tr><th>Site</th><th>Time</th><th>Today</th><th>Visits</th><th>Turned back</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section aria-labelledby="all-heading">
+  <h2 id="all-heading">Since you started</h2>
+  <p id="all-time" class="all-time"></p>
+</section>
+<footer>Counted only while a listed site is the tab you’re looking at, in the front window, and you’ve used the computer in the last 10 minutes. Kept on this device for 90 days.</footer>
+</main></body></html>

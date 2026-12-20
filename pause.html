@@ -1,3 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A little pause</title><link rel="stylesheet" href="styles.css"><script type="module" src="pause.js"></script></head>
-<body class="pause-page"><header class="pause-brand"><span class="brandmark" aria-hidden="true">Ⅱ</span><span class="eyebrow">A LITTLE PAUSE</span></header><main class="pause-content"><span class="eyebrow">BEFORE YOU GO</span><h1>Take a breath.</h1><p class="muted">A small pause. A more intentional next step.</p><div class="countdown" role="timer" aria-label="Seconds remaining"><span id="countdown">…</span><span class="countdown-label">seconds of space</span></div><p class="destination">On your way to <strong id="destination">your site</strong></p><p id="message" class="muted" role="status">Take a moment. You can continue when the pause is over.</p><div class="pause-actions"><button id="leave">Go back</button><button id="continue" class="primary" disabled>Continue</button></div><button id="retry" hidden>Try continuing again</button></main><footer class="pause-footer">You get to choose where your attention goes.</footer></body></html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A little pause</title><link rel="stylesheet" href="styles.css"><script type="module" src="pause.js"></script></head>
+<body class="pause-page">
+<header class="pause-brand brand"><span class="brandmark" aria-hidden="true">Ⅱ</span>A Little Pause</header>
+<main class="pause-content">
+  <span class="eyebrow">Before you go</span>
+  <h1>Take a breath.</h1>
+  <p class="muted">A small pause. A more intentional next step.</p>
+  <div class="countdown" role="timer" aria-label="Seconds remaining">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="96"/><circle id="ring" class="progress" cx="100" cy="100" r="96"/></svg>
+    <div class="countdown-inner"><span id="countdown">…</span><span class="countdown-label">seconds of space</span></div>
+  </div>
+  <p class="destination">On your way to <strong id="destination">your site</strong></p>
+  <p id="message" class="muted" role="status">Take a moment. You can continue when the pause is over.</p>
+  <div class="pause-actions"><button id="leave" type="button">Go back</button><button id="continue" class="primary" type="button" disabled>Continue</button></div>
+  <button id="retry" type="button" hidden>Try continuing again</button>
+</main>
+<footer class="pause-footer">You get to choose where your attention goes.</footer>
+</body></html>
